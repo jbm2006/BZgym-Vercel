@@ -1,0 +1,388 @@
+{
+  "name": "RelatorioEvolucaoTreino",
+  "type": "object",
+  "properties": {
+    "alunoId": {
+      "type": "string"
+    },
+    "student_email": {
+      "type": "string"
+    },
+    "personalId": {
+      "type": "string"
+    },
+    "usuarioId": {
+      "type": "string"
+    },
+    "assinanteId": {
+      "type": "string"
+    },
+    "modoRelatorio": {
+      "type": "string",
+      "enum": [
+        "treino_especifico",
+        "plano_completo"
+      ],
+      "default": "treino_especifico"
+    },
+    "treinoAntigoId": {
+      "type": "string"
+    },
+    "treinoNovoId": {
+      "type": "string"
+    },
+    "treinosAntigosIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "treinosNovosIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cicloAnteriorId": {
+      "type": "string"
+    },
+    "cicloNovoId": {
+      "type": "string"
+    },
+    "historicoEvolucaoTreinoId": {
+      "type": "string"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "periodoAnalisado": {
+      "type": "string"
+    },
+    "resumoExecutivo": {
+      "type": "string"
+    },
+    "metricasResumoJson": {
+      "type": "object"
+    },
+    "analisePlanoCompleto": {
+      "type": "object"
+    },
+    "analisePorTreinoJson": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "analisePorExercicio": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "analisePorGrupoMuscular": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "comparativoAntigoNovo": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "cargasSugeridas": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "exerciciosMantidos": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "exerciciosSubstituidos": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "exerciciosAdicionados": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "exerciciosRemovidos": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "estrategiaNovoCiclo": {
+      "type": "string"
+    },
+    "alertas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conclusao": {
+      "type": "string"
+    },
+    "layoutTemplate": {
+      "type": "string"
+    },
+    "capaImagemUrl": {
+      "type": "string"
+    },
+    "graficosJson": {
+      "type": "object"
+    },
+    "tabelasJson": {
+      "type": "object"
+    },
+    "temaPdf": {
+      "type": "string",
+      "enum": [
+        "claro",
+        "escuro"
+      ],
+      "default": "claro"
+    },
+    "pdfUrl": {
+      "type": "string"
+    },
+    "htmlUrl": {
+      "type": "string"
+    },
+    "textoWhatsapp": {
+      "type": "string"
+    },
+    "statusExportacao": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "gerando",
+        "concluido",
+        "erro"
+      ],
+      "default": "pendente"
+    },
+    "visivelParaAluno": {
+      "type": "boolean",
+      "default": false
+    },
+    "dataCriacao": {
+      "type": "string"
+    },
+    "dataExportacao": {
+      "type": "string"
+    },
+    "geradoPorIA": {
+      "type": "boolean",
+      "default": true
+    },
+    "revisadoPorPersonal": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "alunoId",
+    "personalId",
+    "modoRelatorio",
+    "titulo"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "personal"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "assinante"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "user"
+              }
+            },
+            {
+              "$or": [
+                {
+                  "data.personalId": "{{user.email}}"
+                },
+                {
+                  "data.usuarioId": "{{user.email}}"
+                },
+                {
+                  "data.assinanteId": "{{user.email}}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "read": {
+      "$and": [
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "personal"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "assinante"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "user"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "data.personalId": "{{user.email}}"
+            },
+            {
+              "data.usuarioId": "{{user.email}}"
+            },
+            {
+              "data.assinanteId": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "data.visivelParaAluno": true
+                },
+                {
+                  "data.student_email": "{{user.email}}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "$and": [
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "personal"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "assinante"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "user"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "data.personalId": "{{user.email}}"
+            },
+            {
+              "data.usuarioId": "{{user.email}}"
+            },
+            {
+              "data.assinanteId": "{{user.email}}"
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "$and": [
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "personal"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "assinante"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "user"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "data.usuarioId": "{{user.email}}"
+            },
+            {
+              "data.assinanteId": "{{user.email}}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

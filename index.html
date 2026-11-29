@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://base44.com/logo_v2.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Base44 APP</title>
+    <link rel="preload" as="image" href="https://media.base44.com/images/public/69b152b7ec586487b4d800db/a1355a868_BZ-sem-fundo.svg" />
+    <script>
+      // Restore only visual preferences before the app's first paint.
+      try {
+        var owner = localStorage.getItem('bzgym:theme-owner');
+        var cached = owner && JSON.parse(localStorage.getItem('bzgym:theme:' + owner));
+        var allowed = new Set('--bg-void --bg-dark --bg-card --bg-card2 --neon-purple --neon-cyan --neon-pink --neon-amber --neon-green --text-primary --text-secondary --text-muted --border-glow --background --foreground --card --card-foreground --primary --primary-foreground --secondary --secondary-foreground --muted --muted-foreground --accent --accent-foreground --border --input --ring --destructive --destructive-foreground --app-bg --app-surface --app-surface-highlight --app-text --app-muted --app-primary --professor-bg --professor-card --professor-text --professor-muted --professor-border'.split(' '));
+        if (cached && cached.version === 1 && cached.vars && typeof cached.vars === 'object') {
+          Object.entries(cached.vars).forEach(function (entry) {
+            if (allowed.has(entry[0]) && typeof entry[1] === 'string' && !/url\s*\(|[;{}<>]/i.test(entry[1])) document.documentElement.style.setProperty(entry[0], entry[1]);
+          });
+        }
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

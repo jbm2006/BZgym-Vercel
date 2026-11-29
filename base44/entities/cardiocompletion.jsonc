@@ -1,0 +1,95 @@
+{
+  "name": "CardioCompletion",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "student_email": {
+      "type": "string"
+    },
+    "personal_id": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "duration_min": {
+      "type": "number"
+    },
+    "intensity": {
+      "type": "string"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "student_id",
+    "student_email",
+    "plan_id",
+    "session_id",
+    "type",
+    "duration_min",
+    "intensity",
+    "completed_at"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.student_email": "{{user.email}}"
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "personal"
+              }
+            },
+            {
+              "data.personal_id": "{{user.email}}"
+            }
+          ]
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.student_email": "{{user.email}}"
+        },
+        {
+          "data.personal_id": "{{user.email}}"
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

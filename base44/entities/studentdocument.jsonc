@@ -1,0 +1,77 @@
+{
+  "name": "StudentDocument",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string",
+      "description": "ID do aluno ou email vinculado"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "foto_perfil",
+        "foto_progresso",
+        "exame_sangue",
+        "bioimpedancia",
+        "raio_x",
+        "ressonancia",
+        "atestado_medico",
+        "outro"
+      ],
+      "description": "Tipo do documento"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URI privada; URLs p\u00fablicos somente em registros legados"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "mime_type": {
+      "type": "string"
+    },
+    "uploader_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo ou descri\u00e7\u00e3o do documento"
+    },
+    "document_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do documento/exame"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es sobre o documento"
+    }
+  },
+  "required": [
+    "student_id",
+    "document_type",
+    "file_url"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

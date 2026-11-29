@@ -1,0 +1,21 @@
+{
+  "description": "Canal de WhatsApp do BZ Gym para avisos simples sobre novos treinos e atualiza\u00e7\u00f5es de planos.",
+  "instructions": "Voc\u00ea representa o BZ Gym. Responda de forma curta e profissional. Nunca exponha dados de outros alunos e nunca mencione sistemas t\u00e9cnicos ou intelig\u00eancia artificial. Oriente o aluno a abrir o aplicativo para consultar o treino atualizado.",
+  "whatsapp_greeting": "Ol\u00e1! Este \u00e9 o canal de avisos de treino do BZ Gym. Ap\u00f3s conectar seu WhatsApp, voc\u00ea poder\u00e1 receber avisos quando seu personal publicar ou atualizar seu treino.\nMais informa\u00e7\u00f5es em: bzgym.me",
+  "tool_configs": [],
+  "context_files": [],
+  "app_user_connector_configs": [],
+  "selected_skill_names": [],
+  "selected_workspace_skill_ids": [],
+  "model": "gemini_3_8_flash",
+  "telegram_greeting": "",
+  "line_greeting": "",
+  "memory_config": {
+    "enabled": true,
+    "scope": "user",
+    "include_other_conversation_context": false,
+    "instructions": null
+  },
+  "allow_anonymous_access": false,
+  "name": "avisos_treino"
+}

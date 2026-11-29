@@ -1,0 +1,109 @@
+{
+  "name": "GraficosRelatorioTreino",
+  "type": "object",
+  "properties": {
+    "relatorioEvolucaoTreinoId": {
+      "type": "string"
+    },
+    "usuarioId": {
+      "type": "string"
+    },
+    "assinanteId": {
+      "type": "string"
+    },
+    "tipoGrafico": {
+      "type": "string",
+      "enum": [
+        "adesao",
+        "progressao_carga",
+        "volume_grupo",
+        "status_exercicios",
+        "prs",
+        "comparativo_volume"
+      ]
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "dadosJson": {
+      "type": "object"
+    },
+    "imagemGraficoUrl": {
+      "type": "string"
+    },
+    "ordem": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "relatorioEvolucaoTreinoId",
+    "tipoGrafico",
+    "titulo"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "personal"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "assinante"
+          }
+        },
+        {
+          "data.usuarioId": "{{user.email}}"
+        },
+        {
+          "data.assinanteId": "{{user.email}}"
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}

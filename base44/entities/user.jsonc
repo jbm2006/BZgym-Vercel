@@ -1,0 +1,112 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "personal",
+        "user",
+        "assinante",
+        "recente",
+        "bloqueado"
+      ],
+      "default": "recente",
+      "description": "Cargo do usu\u00e1rio"
+    },
+    "student_id": {
+      "type": "string",
+      "description": "ID do registro Student vinculado a este usu\u00e1rio"
+    },
+    "account_type": {
+      "type": "string",
+      "enum": [
+        "aluno",
+        "assinante"
+      ],
+      "description": "Tipo de entrada escolhido no onboarding"
+    },
+    "goal": {
+      "type": "string",
+      "description": "Objetivo informado no onboarding"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "training_level": {
+      "type": "string"
+    },
+    "restrictions": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "scientific_calculations_access": {
+      "type": "boolean",
+      "default": false,
+      "description": "Acesso individual concedido pelo administrador \u00e0 p\u00e1gina C\u00e1lculos Cient\u00edficos"
+    },
+    "assinatura_status": {
+      "type": "string",
+      "enum": [
+        "ativa",
+        "pendente",
+        "atrasada",
+        "bloqueada",
+        "isenta",
+        "cancelamento_agendado",
+        "cancelada"
+      ],
+      "default": "pendente"
+    },
+    "assinatura_origem": {
+      "type": "string",
+      "enum": [
+        "nenhuma",
+        "manual",
+        "stripe"
+      ],
+      "default": "nenhuma",
+      "description": "Origem da assinatura"
+    },
+    "assinatura_bloqueio_manual": {
+      "type": "boolean",
+      "default": false,
+      "description": "Bloqueio manual aplicado pelo admin"
+    },
+    "assinatura_liberado_manual_por": {
+      "type": "string"
+    },
+    "assinatura_plano": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "yearly",
+        "manual"
+      ]
+    },
+    "assinatura_vencimento": {
+      "type": "string",
+      "format": "date"
+    },
+    "assinatura_valor": {
+      "type": "number"
+    },
+    "assinatura_cancelar_no_fim": {
+      "type": "boolean",
+      "default": false
+    },
+    "assinatura_cancelada_em": {
+      "type": "string"
+    },
+    "stripe_customer_id": {
+      "type": "string"
+    },
+    "stripe_subscription_id": {
+      "type": "string"
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,67 @@
+{
+  "name": "ExerciseFeedback",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "student_email": {
+      "type": "string"
+    },
+    "personal_email": {
+      "type": "string"
+    },
+    "workout_plan_id": {
+      "type": "string"
+    },
+    "workout_name": {
+      "type": "string"
+    },
+    "exercise_index": {
+      "type": "number"
+    },
+    "exercise_name": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "reply": {
+      "type": "string"
+    },
+    "replied_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "student_email",
+    "personal_email",
+    "workout_plan_id",
+    "exercise_index",
+    "exercise_name",
+    "message"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

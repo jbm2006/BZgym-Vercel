@@ -1,0 +1,22 @@
+{
+  "name": "BZgym",
+  "short_name": "BZgym",
+  "description": "BZgym reúne treinos, ciclos e evolução dos alunos, com relatórios, agenda, avisos, cobranças e assinaturas para você.",
+  "icons": [
+    {
+      "src": "https://media.base44.com/images/public/69b152b7ec586487b4d800db/043adc8ae_logo.png/v1/fit/w_192,h_192/043adc8ae_logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://media.base44.com/images/public/69b152b7ec586487b4d800db/043adc8ae_logo.png/v1/fit/w_512,h_512/043adc8ae_logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff",
+  "scope": "/"
+}

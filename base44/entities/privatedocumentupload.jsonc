@@ -1,0 +1,53 @@
+{
+  "name": "PrivateDocumentUpload",
+  "type": "object",
+  "properties": {
+    "uploader_id": {
+      "type": "string"
+    },
+    "student_id": {
+      "type": "string"
+    },
+    "file_uri": {
+      "type": "string"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "mime_type": {
+      "type": "string"
+    },
+    "document_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "uploader_id",
+    "student_id",
+    "file_uri",
+    "file_name",
+    "mime_type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
